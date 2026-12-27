@@ -131,6 +131,7 @@
 <p class="answer">Start with three quick details — the service you need, your ZIP code and a mobile number we can reach. That is enough for us to check which licensed Hays County driller or pump installer fits your property and call you back with next steps and a price range before anything is scheduled.</p>
 <p class="small">We coordinate your job with an independent licensed local provider. Your confirmed quote and service agreement come from that provider.</p>
 <form class="q" action="https://formspree.io/f/xdezyjzo" method="post">
+<input type="hidden" name="_next" value="https://hayscountywelldrilling.com/thanks.html">
 <fieldset class="step1"><legend>Step 1 — the basics</legend>
 <div><label for="q-service">Service needed<select id="q-service" name="service" required><option value="">Choose one…</option><option selected>New water well drilling</option><option>Well pump repair or replacement</option><option>Well inspection</option><option>Water testing</option><option>Pressure tank or storage</option><option>Well rehabilitation / yield improvement</option><option>Not sure — I need advice</option></select></label></div>
 <div><label for="q-zip">Property ZIP code<input id="q-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" required></label></div>
@@ -158,4 +159,28 @@ var s2=f.querySelector('.step2'),btn=f.querySelector('.continue');if(s2&&btn){s2
 <div><h3>Service areas</h3><ul><li><a href="../service-areas/dripping-springs.html">Well drilling in Dripping Springs, TX</a></li><li><a href="../service-areas/wimberley.html">Well drilling in Wimberley, TX</a></li><li><a href="../service-areas/driftwood.html">Well drilling in Driftwood, TX</a></li><li><a href="../service-areas/kyle.html">Well drilling in Kyle, TX</a></li><li><a href="../service-areas/buda.html">Well drilling in Buda, TX</a></li><li><a href="../service-areas/san-marcos.html">Well drilling in San Marcos, TX</a></li><li><a href="../service-areas/henly.html">Well drilling in Henly, TX</a></li><li><a href="../service-areas/johnson-city.html">Well drilling in Johnson City, TX</a></li></ul></div></div>
 <p class="legal"><a href="../terms.html">Terms of Service</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="../refunds.html">Refunds &amp; Cancellation</a> · Operated by MS ECOM LLC, Troy, Michigan.</p>
 <p class="disc">HaysCountyWellDrilling.com is a well service coordination service, not a drilling company. We do not own drilling rigs or employ drill crews. Drilling, pump installation and well service are performed by independent Texas drillers and pump installers licensed by the Texas Department of Licensing and Regulation (TDLR), and your confirmed quote, contract and invoice come from the licensed provider assigned to your job. Prices on this site are typical Hays County market ranges and estimates for guidance only, checked December 2026 — your confirmed price is the one quoted in writing before work begins. We never publish customer reviews or ratings we cannot verify.</p></div></footer>
-<a class="sticky-call" href="tel:+17372587957">Call (737) 258-7957</a></body></html>
+<a class="sticky-call" href="tel:+17372587957">Call (737) 258-7957</a><script>
+(function(){
+var forms=document.querySelectorAll('form[action*="formspree.io"]');
+forms.forEach(function(f){
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var btn=f.querySelector('[type="submit"]');
+  if(btn){btn.disabled=true;btn.textContent='Sending\u2026';}
+  var done=function(){
+    var s=document.createElement('div');
+    s.setAttribute('role','status');
+    s.style.cssText='margin-top:16px;padding:16px 18px;border:2px solid #2e7d32;border-radius:10px;background:#eef7f2;color:#1c2430';
+    s.innerHTML='<strong>Thanks \u2014 your request is in.</strong><br>You\u2019ll hear back <strong>within 24 hours</strong> \u2014 that\u2019s the standard we hold every request to, weekends included.';
+    f.style.display='none';
+    f.parentNode.insertBefore(s,f.nextSibling);
+    s.scrollIntoView({behavior:'smooth',block:'center'});
+  };
+  fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+   .then(function(r){ if(r.ok){done();} else { f.submit(); } })
+   .catch(function(){ f.submit(); });
+ });
+});
+})();
+</script>
+</body></html>
