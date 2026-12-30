@@ -29,3 +29,7 @@
 - [San Marcos fringe](https://hayscountywelldrilling.com/service-areas/san-marcos.html)
 - [Henly](https://hayscountywelldrilling.com/service-areas/henly.html)
 - [Johnson City fringe](https://hayscountywelldrilling.com/service-areas/johnson-city.html)
+
+## Full content
+
+- [Full site content (llms-full.txt)](https://hayscountywelldrilling.com/llms-full.txt): the complete text of every page on this site, for AI crawlers and search engines.
